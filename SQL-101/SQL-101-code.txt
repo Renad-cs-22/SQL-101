@@ -1,0 +1,130 @@
+SQL 101 project code ->
+
+-- إنشاء قاعدة بيانات مدرسة التميز للتعليم الثانوي
+CREATE DATABASE IF NOT EXISTS SESE_school;
+
+-- اختيار قاعدة البيانات 
+USE SESE_school;
+
+-- إنشاء جدول الطلاب
+CREATE TABLE Students (
+    student_id INTEGER PRIMARY KEY AUTOINCREMENT,    -- الرقم التسلسلي
+    student_name TEXT,                               -- اسم الطالب
+    birth_date TEXT,                                 -- تاريخ الميلاد
+    gender TEXT CHECK(gender IN ('M', 'F')),         -- الجنس 
+    enrollment_date TEXT,                            -- تاريخ الالتحاق
+    email TEXT,                                      -- الايميل 
+    level INTEGER CHECK(level BETWEEN 1 AND 6),      -- المستوى
+    track TEXT CHECK(track IN ('علمي', 'انساني')),      -- المسار
+    gpa REAL CHECK(gpa BETWEEN 0 AND 100)            -- المعدل
+);
+
+-- إنشاء جدول المعلمين
+CREATE TABLE Teachers (
+    teacher_id INTEGER PRIMARY KEY AUTOINCREMENT,  -- الرقم التسلسلي
+    teacher_name TEXT,                             -- اسم المعلم
+    birth_date TEXT,                               -- تاريخ الميلاد 
+    gender TEXT CHECK(gender IN ('M','F')),        -- الجنس
+    email TEXT,                                    -- الايميل
+    office_number TEXT                             -- رقم المكتب
+);
+
+-- إنشاء جدول المواد
+CREATE TABLE Subjects (
+    subject_id INTEGER PRIMARY KEY AUTOINCREMENT,  -- الرقم التسلسلي 
+    subject_name TEXT                              -- اسم المادة
+);
+
+-- عرض جميع الجداول في قاعدة البيانات
+SELECT name FROM sqlite_master WHERE type='table';
+
+-- ادخال بيانات الطلاب 
+
+INSERT INTO Students (student_name, birth_date, gender, enrollment_date, email, level, track, gpa) VALUES
+('أحمد محمد', '2007-02-12', 'M', '2023-09-01', 'ahmed@example.com', 4, 'علمي', 88.5),
+('نورة عبدالعزيز', '2006-11-03', 'F', '2023-09-01', 'noura@example.com', 5, 'انساني', 92.0),
+('بدر صالح', '2007-05-21', 'M', '2023-09-01', 'bader@example.com', 3, 'علمي', 76.4),
+('سارة علي', '2007-08-14', 'F', '2023-09-01', 'sara@example.com', 4, 'علمي', 89.7),
+('عبدالله خالد', '2006-09-09', 'M', '2023-09-01', 'abdullah@example.com', 5, 'علمي', 95.2),
+('ريم فهد', '2007-12-01', 'F', '2023-09-01', 'reem@example.com', 3, 'انساني', 80.3),
+('ليان عمر', '2008-04-10', 'F', '2023-09-01', 'layan@example.com', 2, 'انساني', 83.1),
+('خالد منصور', '2006-06-19', 'M', '2023-09-01', 'khaled@example.com', 6, 'علمي', 90.0),
+('مها سعود', '2007-03-28', 'F', '2023-09-01', 'maha@example.com', 4, 'علمي', 85.8),
+('فهد ناصر', '2007-10-23', 'M', '2023-09-01', 'fahad@example.com', 3, 'انساني', 70.5),
+('نور حسن', '2008-01-14', 'F', '2023-09-01', 'noor@example.com', 2, 'علمي', 68.5),
+('راكان عبدالمجيد', '2007-07-07', 'M', '2023-09-01', 'rakan@example.com', 4, 'علمي', 82.3),
+('حصة ناصر', '2006-09-29', 'F', '2023-09-01', 'hessa@example.com', 5, 'انساني', 91.2),
+('طلال سعود', '2007-12-24', 'M', '2023-09-01', 'talal@example.com', 3, 'علمي', 77.9),
+('وسن عادل', '2008-04-12', 'F', '2023-09-01', 'wasan@example.com', 2, 'انساني', 84.7),
+('محمد سامي', '2007-06-17', 'M', '2023-09-01', 'msami@example.com', 4, 'علمي', 89.1),
+('لولوة خالد', '2006-11-02', 'F', '2023-09-01', 'lolwa@example.com', 5, 'علمي', 94.0),
+('راكان فهد', '2006-03-11', 'M', '2023-09-01', 'rfahad@example.com', 6, 'علمي', 93.8),
+('دلال أحمد', '2007-09-19', 'F', '2023-09-01', 'dalal@example.com', 3, 'علمي', 78.4),
+('شهد ناصر', '2008-02-21', 'F', '2023-09-01', 'shahd@example.com', 2, 'انساني', 81.9),
+('هنوف سالم', '2007-05-30', 'F', '2023-09-01', 'hnouf@example.com', 4, 'انساني', 75.5),
+('عبدالعزيز صالح', '2006-10-25', 'M', '2023-09-01', 'aziz@example.com', 6, 'علمي', 88.2),
+('وليد ماجد', '2007-03-15', 'M', '2023-09-01', 'waleed@example.com', 4, 'علمي', 99.0),
+('داليا أحمد', '2007-08-19', 'F', '2023-09-01', 'dalea@example.com', 3, 'علمي', 88.4),
+('شروق ناصر', '2008-02-22', 'F', '2023-09-01', 'shrog@example.com', 2, 'انساني', 91.9),
+('هند سالم', '2007-06-30', 'F', '2023-09-01', 'hnd@example.com', 4, 'انساني', 79.5),
+('عبدالله صالح', '2008-10-25', 'M', '2023-09-01', 'abda@example.com', 6, 'علمي', 98.2),
+('وليد محمد', '2007-03-17', 'M', '2023-09-01', 'walead@example.com', 4, 'علمي', 77.0),
+('حسن عمر', '2008-08-19', 'M', '2023-09-01', 'hassan@example.com', 2, 'علمي', 73.1),
+('سلوى فهد', '2007-10-13', 'F', '2023-09-01', 'salwa@example.com', 3, 'انساني', 85.0),
+('زهير أحمد', '2007-01-11', 'M', '2023-09-01', 'zuher@example.com', 4, 'علمي', 90.1),
+('أريج خالد', '2006-12-09', 'F', '2023-09-01', 'areej@example.com', 5, 'علمي', 96.5),
+('عبدالرحمن ناصر', '2007-07-27', 'M', '2023-09-01', 'abdul@example.com', 3, 'علمي', 82.0),
+('ندى سالم', '2008-03-01', 'F', '2023-09-01', 'nada@example.com', 2, 'انساني', 79.7);
+
+-- ادخال بيانات المعلمين 
+
+INSERT INTO Teachers (teacher_name, birth_date, gender, email, office_number) VALUES
+('خالد العبدالله', '1980-02-14', 'M', 'khaled.t@example.com', 'A101'),
+('ريم السبيعي', '1985-06-18', 'F', 'reem.t@example.com', 'B202'),
+('عبدالله القحطاني', '1978-09-22', 'M', 'abdullah.t@example.com', 'A103'),
+('نوف العتيبي', '1983-01-11', 'F', 'nouf.t@example.com', 'B204'),
+('محمد الزهراني', '1975-12-05', 'M', 'mohammed.t@example.com', 'C301'),
+('ابتسام الشمري', '1986-04-27', 'F', 'ebtesam.t@example.com', 'B207'),
+('صالح الدوسري', '1982-03-13', 'M', 'saleh.t@example.com', 'A105'),
+('لطيفة الحربي', '1984-07-08', 'F', 'latifa.t@example.com', 'B209'),
+('صالح الشمري', '1985-09-13', 'M', 'saaleh.t@example.com', 'A101'),
+('ليان الحربي', '1994-07-28', 'F', 'lean.t@example.com', 'B209'),
+('ناصر الحارثي', '1979-11-30', 'M', 'nasser.t@example.com', 'C305'),
+('هند المطيري', '1987-05-01', 'F', 'hind.t@example.com', 'B210');
+
+-- ادخال المواد 
+INSERT INTO Subjects (subject_name) VALUES
+('الرياضيات'),
+('الفيزياء'),
+('الكيمياء'),
+('الفنية'),
+('الأحياء'),
+('اللغة العربية'),
+('اللغة الإنجليزية');
+
+-- عرض محتويات جميع الجداول
+
+SELECT * FROM Students;
+SELECT * FROM Teachers;
+SELECT * FROM Subjects;
+
+--  عرض الطلاب بترتيب الاسم تصاعديًا
+SELECT * FROM Students ORDER BY student_name ASC;
+
+-- اسم مستعار لحقل اسم الطالب 
+SELECT student_name AS اسم_الطالب FROM Students;
+
+-- التعديل على البيانات
+
+-- تغيير بريد طالب
+UPDATE Students
+SET email = 'new_student_email@example.com'
+WHERE student_id = 13;
+
+-- تغيير مكتب معلم
+UPDATE Teachers
+SET office_number = 'A200'
+WHERE teacher_id = 7;
+
+-- تعديل اسم جدول
+ALTER TABLE Students RENAME TO Learners;
